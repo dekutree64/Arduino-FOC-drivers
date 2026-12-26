@@ -1,3 +1,5 @@
+#if defined(STM32G4xx)
+
 #include <SimpleFOC.h>
 #include <current_sense\hardware_specific\stm32\stm32_mcu.h>
 #include "StepstickCurrentSense.h"
@@ -255,3 +257,4 @@ void StepstickCurrentSense::calibrateOffsets() {
   if (driver_type == DriverType::BLDC)
     static_cast<BLDCDriver*>(driver)->setPwm(0,0,0);
 }
+#endif
